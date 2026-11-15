@@ -1,5 +1,7 @@
 # FLEX-LBP
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.17302-b31b1b.svg)](https://arxiv.org/abs/2611.17302)
+
 A PyTorch layer for **learnable local binary patterns with exact binary inference**. It implements the method of the
 paper *FLEX-LBP: Learning Local Binary Patterns with Exact Binary Inference for Texture Classification* (see
 [Paper](#paper)).
@@ -28,8 +30,22 @@ directly.
 
 ## Paper
 
-*FLEX-LBP: Learning Local Binary Patterns with Exact Binary Inference for Texture Classification*, under review.
-The citation will be added on publication.
+Mohamed Alimoussa and Amal El Kaid. *FLEX-LBP: Learning Local Binary Patterns with Exact Binary Inference for
+Texture Classification*. arXiv preprint arXiv:2611.17302, 2026. https://arxiv.org/abs/2611.17302
+
+If you use this code, please cite:
+
+```bibtex
+@misc{alimoussa2026flexlbp,
+  title         = {{FLEX-LBP}: Learning Local Binary Patterns with Exact Binary Inference for Texture Classification},
+  author        = {Alimoussa, Mohamed and El Kaid, Amal},
+  year          = {2026},
+  eprint        = {2611.17302},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.17302}
+}
+```
 
 ## Installation
 
