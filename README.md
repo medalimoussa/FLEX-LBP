@@ -27,6 +27,8 @@ directly.
   transforms of each branch.
 - **Presets** for every configuration of the paper, from the hand-crafted operator (`fixed`) to the fully learned
   descriptor (`all_joint`, which learns everything except the quantization).
+- **Compiled CPU inference:** a C implementation of the trained descriptor, 1.8 ms per 128×128 image on one CPU
+  thread (see [Fast CPU inference](#fast-cpu-inference)).
 
 ## Paper
 
@@ -54,6 +56,8 @@ pip install .              # requires Python >= 3.9 and PyTorch >= 1.13 (tested 
 pip install ".[lda]"      # adds scikit-learn for the shrinkage LDA readout
 pip install ".[convert]"  # adds PyYAML, only needed to load research checkpoints
 ```
+
+The compiled CPU inference also needs a C compiler (gcc or clang).
 
 ## Quick start
 
@@ -147,6 +151,29 @@ component `c` (0 = sign, 1 = magnitude) for pair `p` in branch `b` is
 `flexlbp.uniform_u2` maps every 256-bin histogram to 59 bins: the 58 uniform patterns, then one bin for all
 non-uniform codes. This reduces the descriptor to 3,186 dimensions.
 
+## Fast CPU inference
+
+A trained layer is a fixed operator, so it can be compiled. `CompiledFLEXLBP` builds a small C implementation
+(single precision, one thread) with the system C compiler on first use, and computes the same outputs as the layer:
+
+```python
+from flexlbp.compiled import CompiledFLEXLBP
+
+fast = CompiledFLEXLBP(layer)                          # a trained FLEXLBP layer
+z = fast(test_images)                                  # (N, 13824), the layer output
+desc = fast.describe_postprocessed(test_images)        # (N, 3186), as postprocess(layer(test_images))
+ms = fast.time_per_image(test_images)                  # wall-clock milliseconds per image
+```
+
+On one thread of a laptop CPU (Intel Core Ultra 9 185H), the compiled descriptor takes 1.8 ms per 128×128 image,
+postprocessing included, against 35 ms for the PyTorch layer and 86 ms for a frozen ResNet-50 at 224×224 (medians,
+the three measured alternately in one session). On the paper's NewBarkTex Geometry model, it reproduces the reported
+1-NN accuracy (84.19%) with the same 816 test predictions as the PyTorch layer. Single-precision rounding moves about
+7 codes per million to another bin, at comparisons that sit exactly at their threshold.
+
+It supports the paper's point sampling and reflect padding, and images of at least 16×16 pixels with the `wide`
+template. The compiled library is cached in `~/.cache/flexlbp` (set `FLEXLBP_BUILD_DIR` to change the folder).
+
 ## Using FLEX-LBP inside a network
 
 ```python
@@ -231,6 +258,9 @@ python -m unittest discover -s tests -t .
 - small images and the median support;
 - the standardized 1-NN and shrinkage LDA readouts (the LDA test is skipped without scikit-learn);
 - the training loop.
+
+`tests/test_compiled.py` compares the compiled descriptor with the layer (codes and outputs); it is skipped without a
+C compiler.
 
 `tests/test_reproduction.py` compares the layer with the research implementation of the paper on six trained
 checkpoints, which cover the Geometry, All joint, Mixer+Q and Fixed configurations, the bit-aware (bit-flip) estimator
