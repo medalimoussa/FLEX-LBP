@@ -7,6 +7,7 @@ name = "flex-lbp"
 version = "0.1.0"
 description = "FLEX-LBP: learnable local binary patterns with exact binary inference (PyTorch)"
 readme = "README.md"
+authors = [{name = "Mohamed Alimoussa"}, {name = "Amal El Kaid"}]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
@@ -19,6 +20,10 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Image Recognition",
 ]
+
+[project.urls]
+Homepage = "https://github.com/medalimoussa/FLEX-LBP"
+Paper = "https://arxiv.org/abs/2611.17302"
 
 [project.optional-dependencies]
 convert = ["pyyaml"]

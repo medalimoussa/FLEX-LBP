@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "FLEX-LBP: learnable local binary patterns with exact binary inference (PyTorch)"
+type: software
+authors:
+  - family-names: Alimoussa
+    given-names: Mohamed
+    orcid: "https://orcid.org/0000-0003-2490-8681"
+  - family-names: "El Kaid"
+    given-names: Amal
+    orcid: "https://orcid.org/0000-0003-0605-8919"
+repository-code: "https://github.com/medalimoussa/FLEX-LBP"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-12"
+keywords:
+  - local binary patterns
+  - texture classification
+  - straight-through estimator
+  - interpretable features
+  - PyTorch
+preferred-citation:
+  type: article
+  title: "FLEX-LBP: Learning Local Binary Patterns with Exact Binary Inference for Texture Classification"
+  authors:
+    - family-names: Alimoussa
+      given-names: Mohamed
+      orcid: "https://orcid.org/0000-0003-2490-8681"
+    - family-names: "El Kaid"
+      given-names: Amal
+      orcid: "https://orcid.org/0000-0003-0605-8919"
+  journal: "arXiv preprint arXiv:2611.17302"
+  year: 2026
+  doi: "10.48550/arXiv.2611.17302"
+  url: "https://arxiv.org/abs/2611.17302"

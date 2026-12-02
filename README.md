@@ -201,7 +201,7 @@ The paper's settings per benchmark (all images are resized to 128×128 pixels):
 | Outex TC13, TC34 and USPtex | `wide`      | 20        | 8             |
 | Kather-CRC                  | `wide`      | 8         | 8             |
 
-What it does not include yet:
+What it does not include:
 
 - the trained parameters of the models reported in the paper (90 numbers per model);
 - the train/test split definitions of the benchmarks and the code that loads them (the images must be obtained from
@@ -233,8 +233,8 @@ python -m unittest discover -s tests -t .
 - the training loop.
 
 `tests/test_reproduction.py` compares the layer with the research implementation of the paper on six trained
-checkpoints, which cover the Geometry, All joint, Mixer+Q and Fixed configurations, the bit-aware (bit-flip)
-estimator and the median support. The descriptors must agree within 1e-6 (on these six checkpoints they are identical) and every
+checkpoints, which cover the Geometry, All joint, Mixer+Q and Fixed configurations, the bit-aware (bit-flip) estimator
+and the median support. The descriptors must agree within 1e-6 (on these six checkpoints they are identical) and every
 parameter gradient within a relative 1e-4. The test also recomputes a reported accuracy from the images (NewBarkTex,
 Geometry, seed 42: 84.19%). It needs the research code, its trained checkpoints and its cached images, which are not
 part of this package, as well as PyYAML and NumPy. Point the test to them with environment variables:

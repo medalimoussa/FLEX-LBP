@@ -1,5 +1,5 @@
 """Unit tests of the FLEX-LBP layer (PyTorch only): dimensions, exact binary inference, gradients, postprocessing,
-training loop. Run with `python -m unittest discover tests` (or pytest)."""
+training loop. Run with `python -m unittest discover -s tests -t .` from the repository root."""
 import unittest
 
 import torch
